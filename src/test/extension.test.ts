@@ -1,10 +1,15 @@
 import * as assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import * as vscode from 'vscode';
 
 suite('Antigravity Status Bar Extension Suite', () => {
   test('Extension activates and registers all contributed commands', async () => {
-    const ext = vscode.extensions.getExtension('antigravity-local.antigravity-status-bar');
-    assert.ok(ext, 'Extension must be discoverable by ID');
+    const pkg = JSON.parse(
+      readFileSync(join(resolve(__dirname, '..', '..'), 'package.json'), 'utf8')
+    ) as { publisher: string; name: string };
+    const ext = vscode.extensions.getExtension(`${pkg.publisher}.${pkg.name}`);
+    assert.ok(ext, `Extension ${pkg.publisher}.${pkg.name} must be discoverable by ID`);
     await ext.activate();
     assert.equal(ext.isActive, true);
 
