@@ -14,5 +14,6 @@ vsc-extension-quickstart.md
 **/*.map
 **/*.ts
 **/*.ps1
+assets/*.svg
 **/.vscode-test.*
 *.vsix

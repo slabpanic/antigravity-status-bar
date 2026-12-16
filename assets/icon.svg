@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <!-- Sculpted aerodynamic Antigravity arch: soft rounded crown, smooth parabolic inner arch, gently tapered levitating feet -->
+    <clipPath id="agArchClip">
+      <path d="M128 18
+               C162 18 182 66 202 122
+               C210 144 218 160 224 171
+               C230 182 221 192 209 189
+               C197 186 189 175 180 158
+               C165 130 152 104 128 104
+               C104 104 91 130 76 158
+               C67 175 59 186 47 189
+               C35 192 26 182 32 171
+               C38 160 46 144 54 122
+               C74 66 94 18 128 18 Z"/>
+    </clipPath>
+
+    <!-- Official Google Antigravity 4-color gradient field (#3186FF core/feet, #00B95C left shoulder, #FFE432/#FBBC04 top-left crown, #FC413D top-right shoulder, #749BFF mid-right bridge) -->
+    <radialGradient id="agGreen" cx="72" cy="96" r="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B95C" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#00B95C" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#00B95C" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="agRed" cx="176" cy="64" r="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FC413D" stop-opacity="1"/>
+      <stop offset="46%" stop-color="#FC413D" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#FC413D" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="agYellow" cx="106" cy="28" r="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE432" stop-opacity="1"/>
+      <stop offset="44%" stop-color="#FBBC04" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#FBBC04" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="agPeriwinkle" cx="186" cy="126" r="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#749BFF" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#3186FF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="agBlueCore" cx="128" cy="156" r="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3186FF" stop-opacity="1"/>
+      <stop offset="58%" stop-color="#3186FF" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#3186FF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Status bar progress fill gradient (harmonious emerald -> cyan-blue -> Google Blue) -->
+    <linearGradient id="agStatusFill" x1="28" y1="220" x2="164" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B95C"/>
+      <stop offset="52%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#3186FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Seamless Antigravity Arch -->
+  <g clip-path="url(#agArchClip)">
+    <rect x="0" y="0" width="256" height="200" fill="#3186FF"/>
+    <rect x="0" y="0" width="256" height="200" fill="url(#agGreen)"/>
+    <rect x="0" y="0" width="256" height="200" fill="url(#agRed)"/>
+    <rect x="0" y="0" width="256" height="200" fill="url(#agYellow)"/>
+    <rect x="0" y="0" width="256" height="200" fill="url(#agPeriwinkle)"/>
+    <rect x="0" y="0" width="256" height="200" fill="url(#agBlueCore)"/>
+  </g>
+
+  <!-- Unified flat Status Bar capsule track + 68% live progress fill -->
+  <rect x="28" y="206" width="200" height="28" rx="14" fill="#94A3B8" fill-opacity="0.36"/>
+  <rect x="28" y="206" width="136" height="28" rx="14" fill="url(#agStatusFill)"/>
+</svg>

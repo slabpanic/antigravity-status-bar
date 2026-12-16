@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/icon.png" alt="Antigravity Usage Status Bar" width="76" />
+
 # Antigravity Usage Status Bar
 
 *Live Antigravity generation speed, TTFT, 10-channel context window, and quota pool status bar capsule with theme-aware SVG hover cards.*

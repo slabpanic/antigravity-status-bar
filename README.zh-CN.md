@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/icon.png" alt="Antigravity Usage Status Bar" width="76" />
+
 # Antigravity Usage Status Bar
 
 *为 VS Code 打造的原生 Antigravity 底部状态栏用量胶囊与自适应主题 SVG 悬停速览卡。*
