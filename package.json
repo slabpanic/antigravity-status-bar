@@ -1,8 +1,8 @@
 {
   "name": "antigravity-status-bar",
   "publisher": "antigravity-local",
-  "displayName": "Antigravity Usage Status Bar",
-  "description": "Live Antigravity generation speed, TTFT, 10-channel context window, and quota pool status bar capsule with theme-aware SVG hover cards (Local, Remote-SSH & WSL).",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
   "version": "0.1.0",
   "license": "GPL-3.0-only",
   "repository": {
@@ -36,47 +36,47 @@
     "commands": [
       {
         "command": "antigravity-status-bar.quickMenu",
-        "title": "Open Status Bar Quick Menu",
-        "category": "Antigravity Usage"
+        "title": "%command.quickMenu.title%",
+        "category": "%command.category%"
       },
       {
         "command": "antigravity-status-bar.refresh",
-        "title": "Refresh Usage & Quotas Now",
-        "category": "Antigravity Usage"
+        "title": "%command.refresh.title%",
+        "category": "%command.category%"
       },
       {
         "command": "antigravity-status-bar.selectSession",
-        "title": "Select Monitored Session",
-        "category": "Antigravity Usage"
+        "title": "%command.selectSession.title%",
+        "category": "%command.category%"
       },
       {
         "command": "antigravity-status-bar.configureSlots",
-        "title": "Configure Capsule Slots",
-        "category": "Antigravity Usage"
+        "title": "%command.configureSlots.title%",
+        "category": "%command.category%"
       },
       {
         "command": "antigravity-status-bar.toggleQuotaMode",
-        "title": "Toggle Quota Display (Remaining / Used)",
-        "category": "Antigravity Usage"
+        "title": "%command.toggleQuotaMode.title%",
+        "category": "%command.category%"
       },
       {
         "command": "antigravity-status-bar.copyCompact",
-        "title": "Copy /compact Command",
-        "category": "Antigravity Usage"
+        "title": "%command.copyCompact.title%",
+        "category": "%command.category%"
       },
       {
         "command": "antigravity-status-bar.openSettings",
-        "title": "Open Status Bar Settings",
-        "category": "Antigravity Usage"
+        "title": "%command.openSettings.title%",
+        "category": "%command.category%"
       }
     ],
     "configuration": {
-      "title": "Antigravity Status Bar",
+      "title": "%config.title%",
       "properties": {
         "antigravityStatusBar.enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Enable the Antigravity usage and speed monitoring capsule in the bottom status bar."
+          "description": "%config.enabled.description%"
         },
         "antigravityStatusBar.slots": {
           "type": "array",
@@ -109,22 +109,22 @@
               "session_tokens"
             ]
           },
-          "description": "Ordered list of metric slots displayed in the status bar capsule (1–6 items)."
+          "description": "%config.slots.description%"
         },
         "antigravityStatusBar.showMiniBars": {
           "type": "boolean",
           "default": false,
-          "description": "Show inline 5-cell Unicode mini progress bars for context and quota slots in the compact status bar capsule."
+          "description": "%config.showMiniBars.description%"
         },
         "antigravityStatusBar.showRunningBadge": {
           "type": "boolean",
           "default": true,
-          "description": "Show a spinning indicator and concurrency count on the left side of the capsule while sessions or subagents are running."
+          "description": "%config.showRunningBadge.description%"
         },
         "antigravityStatusBar.showModelInCapsule": {
           "type": "boolean",
           "default": false,
-          "description": "Append the active session model short name (e.g. carbon-4-high) to the end of the capsule."
+          "description": "%config.showModelInCapsule.description%"
         },
         "antigravityStatusBar.alignment": {
           "type": "string",
@@ -134,22 +134,22 @@
           ],
           "default": "right",
           "enumDescriptions": [
-            "Anchor to the right side of the status bar.",
-            "Anchor to the left side of the status bar."
+            "%config.alignment.right%",
+            "%config.alignment.left%"
           ],
-          "description": "Side of the VS Code status bar where the capsule is anchored."
+          "description": "%config.alignment.description%"
         },
         "antigravityStatusBar.priority": {
           "type": "number",
           "default": 105,
-          "description": "Sort priority of the status bar item (higher values place the item further left)."
+          "description": "%config.priority.description%"
         },
         "antigravityStatusBar.refreshIntervalSec": {
           "type": "number",
           "default": 3,
           "minimum": 1,
           "maximum": 60,
-          "description": "Active polling interval in seconds (1–60). Automatically throttles when idle or unfocused to save resources."
+          "description": "%config.refreshIntervalSec.description%"
         },
         "antigravityStatusBar.language": {
           "type": "string",
@@ -160,11 +160,11 @@
           ],
           "default": "auto",
           "enumDescriptions": [
-            "Automatically follow VS Code's display language.",
-            "Simplified Chinese (简体中文).",
-            "English (US)."
+            "%config.language.auto%",
+            "%config.language.zhCN%",
+            "%config.language.enUS%"
           ],
-          "description": "Display language for the status bar capsule and hover card (auto follows VS Code's display language)."
+          "description": "%config.language.description%"
         },
         "antigravityStatusBar.quotaDisplayMode": {
           "type": "string",
@@ -174,10 +174,10 @@
           ],
           "default": "remaining",
           "enumDescriptions": [
-            "Show remaining quota percentage.",
-            "Show used quota percentage."
+            "%config.quotaDisplayMode.remaining%",
+            "%config.quotaDisplayMode.used%"
           ],
-          "description": "Quota percentage display mode: remaining or used."
+          "description": "%config.quotaDisplayMode.description%"
         },
         "antigravityStatusBar.quotaResetTimeFormat": {
           "type": "string",
@@ -187,10 +187,10 @@
           ],
           "default": "relative",
           "enumDescriptions": [
-            "Relative countdown (e.g. in 2h 15m).",
-            "Exact local time (e.g. Resets 14:30)."
+            "%config.quotaResetTimeFormat.relative%",
+            "%config.quotaResetTimeFormat.exact%"
           ],
-          "description": "Reset time format for quota pools in the hover card: relative countdown or exact local timestamp."
+          "description": "%config.quotaResetTimeFormat.description%"
         },
         "antigravityStatusBar.contextAgentMode": {
           "type": "string",
@@ -200,10 +200,10 @@
           ],
           "default": "auto",
           "enumDescriptions": [
-            "Automatically follow the active running subagent or main agent.",
-            "Always track the main agent."
+            "%config.contextAgentMode.auto%",
+            "%config.contextAgentMode.main%"
           ],
-          "description": "Context window tracking target for the capsule and hover card."
+          "description": "%config.contextAgentMode.description%"
         },
         "antigravityStatusBar.hoverModules": {
           "type": "array",
@@ -224,7 +224,7 @@
               "today"
             ]
           },
-          "description": "Ordered list of modules displayed in the hover card (live metrics, 10-channel context, quota pools, active tasks, today's summary)."
+          "description": "%config.hoverModules.description%"
         },
         "antigravityStatusBar.clickAction": {
           "type": "string",
@@ -235,11 +235,11 @@
           ],
           "default": "menu",
           "enumDescriptions": [
-            "Open the quick control menu.",
-            "Force-refresh telemetry and quotas immediately.",
-            "Open the monitored session switcher."
+            "%config.clickAction.menu%",
+            "%config.clickAction.refresh%",
+            "%config.clickAction.selectSession%"
           ],
-          "description": "Action triggered when left-clicking the status bar capsule."
+          "description": "%config.clickAction.description%"
         }
       }
     }
