@@ -17,6 +17,7 @@
   ],
   "main": "./out/extension.js",
   "scripts": {
+    "sync:vendor": "node scripts/sync-telemetry-core.mjs",
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
