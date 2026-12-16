@@ -12,16 +12,246 @@
   "engines": {
     "vscode": "^1.95.0"
   },
+  "extensionKind": [
+    "workspace"
+  ],
   "categories": [
-    "Other"
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "antigravity",
+    "gemini",
+    "usage",
+    "quota",
+    "context-window",
+    "status-bar",
+    "remote-ssh"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
   ],
   "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "antigravity-status-bar.quickMenu",
+        "title": "Open Status Bar Quick Menu",
+        "category": "Antigravity Usage"
+      },
+      {
+        "command": "antigravity-status-bar.refresh",
+        "title": "Refresh Usage & Quotas Now",
+        "category": "Antigravity Usage"
+      },
+      {
+        "command": "antigravity-status-bar.selectSession",
+        "title": "Select Monitored Session",
+        "category": "Antigravity Usage"
+      },
+      {
+        "command": "antigravity-status-bar.configureSlots",
+        "title": "Configure Capsule Slots",
+        "category": "Antigravity Usage"
+      },
+      {
+        "command": "antigravity-status-bar.toggleQuotaMode",
+        "title": "Toggle Quota Display (Remaining / Used)",
+        "category": "Antigravity Usage"
+      },
+      {
+        "command": "antigravity-status-bar.copyCompact",
+        "title": "Copy /compact Command",
+        "category": "Antigravity Usage"
+      },
+      {
+        "command": "antigravity-status-bar.openSettings",
+        "title": "Open Status Bar Settings",
+        "category": "Antigravity Usage"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity Status Bar",
+      "properties": {
+        "antigravityStatusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the Antigravity usage and speed monitoring capsule in the bottom status bar."
+        },
+        "antigravityStatusBar.slots": {
+          "type": "array",
+          "default": [
+            "tps",
+            "ttft",
+            "context",
+            "quota_auto"
+          ],
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "enum": [
+              "tps",
+              "stream_tps",
+              "avg_tps",
+              "ttft",
+              "context",
+              "quota_auto",
+              "gemini_5h",
+              "gemini_weekly",
+              "argon_weekly",
+              "claude_5h",
+              "claude_weekly",
+              "cost",
+              "session_cost",
+              "cache_hit",
+              "cache_ttl",
+              "session_tokens"
+            ]
+          },
+          "description": "Ordered list of metric slots displayed in the status bar capsule (1–6 items)."
+        },
+        "antigravityStatusBar.showMiniBars": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show inline 5-cell Unicode mini progress bars for context and quota slots in the compact status bar capsule."
+        },
+        "antigravityStatusBar.showRunningBadge": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a spinning indicator and concurrency count on the left side of the capsule while sessions or subagents are running."
+        },
+        "antigravityStatusBar.showModelInCapsule": {
+          "type": "boolean",
+          "default": false,
+          "description": "Append the active session model short name (e.g. carbon-4-high) to the end of the capsule."
+        },
+        "antigravityStatusBar.alignment": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "default": "right",
+          "enumDescriptions": [
+            "Anchor to the right side of the status bar.",
+            "Anchor to the left side of the status bar."
+          ],
+          "description": "Side of the VS Code status bar where the capsule is anchored."
+        },
+        "antigravityStatusBar.priority": {
+          "type": "number",
+          "default": 105,
+          "description": "Sort priority of the status bar item (higher values place the item further left)."
+        },
+        "antigravityStatusBar.refreshIntervalSec": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Active polling interval in seconds (1–60). Automatically throttles when idle or unfocused to save resources."
+        },
+        "antigravityStatusBar.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "zh-CN",
+            "en-US"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Automatically follow VS Code's display language.",
+            "Simplified Chinese (简体中文).",
+            "English (US)."
+          ],
+          "description": "Display language for the status bar capsule and hover card (auto follows VS Code's display language)."
+        },
+        "antigravityStatusBar.quotaDisplayMode": {
+          "type": "string",
+          "enum": [
+            "remaining",
+            "used"
+          ],
+          "default": "remaining",
+          "enumDescriptions": [
+            "Show remaining quota percentage.",
+            "Show used quota percentage."
+          ],
+          "description": "Quota percentage display mode: remaining or used."
+        },
+        "antigravityStatusBar.quotaResetTimeFormat": {
+          "type": "string",
+          "enum": [
+            "relative",
+            "exact"
+          ],
+          "default": "relative",
+          "enumDescriptions": [
+            "Relative countdown (e.g. in 2h 15m).",
+            "Exact local time (e.g. Resets 14:30)."
+          ],
+          "description": "Reset time format for quota pools in the hover card: relative countdown or exact local timestamp."
+        },
+        "antigravityStatusBar.contextAgentMode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "main"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Automatically follow the active running subagent or main agent.",
+            "Always track the main agent."
+          ],
+          "description": "Context window tracking target for the capsule and hover card."
+        },
+        "antigravityStatusBar.hoverModules": {
+          "type": "array",
+          "default": [
+            "metrics",
+            "context",
+            "quotas",
+            "live_tasks",
+            "today"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "metrics",
+              "context",
+              "quotas",
+              "live_tasks",
+              "today"
+            ]
+          },
+          "description": "Ordered list of modules displayed in the hover card (live metrics, 10-channel context, quota pools, active tasks, today's summary)."
+        },
+        "antigravityStatusBar.clickAction": {
+          "type": "string",
+          "enum": [
+            "menu",
+            "refresh",
+            "selectSession"
+          ],
+          "default": "menu",
+          "enumDescriptions": [
+            "Open the quick control menu.",
+            "Force-refresh telemetry and quotas immediately.",
+            "Open the monitored session switcher."
+          ],
+          "description": "Action triggered when left-clicking the status bar capsule."
+        }
+      }
+    }
+  },
   "scripts": {
     "sync:vendor": "node scripts/sync-telemetry-core.mjs",
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "lint": "eslint src worker scripts",
+    "test:unit": "npm run compile && node --test out/test/unit/*.test.js",
+    "package": "npm run compile && vsce package --no-dependencies -o antigravity-status-bar.vsix",
     "pretest": "npm run compile && npm run lint",
     "test": "vscode-test"
   },
