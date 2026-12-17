@@ -1,6 +1,6 @@
 {
   "name": "antigravity-status-bar",
-  "publisher": "antigravity-local",
+  "publisher": "slabpanic",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
   "version": "0.1.0",
