@@ -1,5 +1,6 @@
 .vscode/**
 .vscode-test/**
+.github/**
 .agents/**
 AGENTS.md
 node_modules/**
