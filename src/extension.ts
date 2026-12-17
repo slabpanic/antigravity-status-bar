@@ -229,7 +229,9 @@ export function activate(context: vscode.ExtensionContext): void {
     }
     const item = ensureStatusBarItem();
     const nextName =
-      config.resolvedLocale === 'zh-CN' ? 'Antigravity 用量状态栏' : 'Antigravity Usage Status Bar';
+      config.resolvedLocale === 'zh-CN'
+        ? 'Antigravity 用量状态栏'
+        : 'Antigravity Bar — Live Context & Quota';
     const visibleError = !latestSnapshot || consecutiveFailures >= 2 ? latestError : null;
     const capsule = renderCapsuleStatusBar(latestSnapshot, config, {
       error: visibleError,

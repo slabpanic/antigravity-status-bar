@@ -1,5 +1,5 @@
 {
-  "extension.displayName": "Antigravity Usage Status Bar",
+  "extension.displayName": "Antigravity Bar — Live Context & Quota",
   "extension.description": "Live Antigravity generation speed, TTFT, 10-channel context window, and quota pool status bar capsule with theme-aware SVG hover cards (Local, Remote-SSH & WSL).",
   "command.category": "Antigravity Usage",
   "command.quickMenu.title": "Open Status Bar Quick Menu",
